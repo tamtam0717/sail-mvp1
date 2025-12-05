@@ -1,0 +1,5 @@
+{
+  "name": "Island Survivor AI",
+  "description": "A minimalist survival text adventure game powered by Gemini. Survive 20 turns on a deserted island.",
+  "requestFramePermissions": []
+}
