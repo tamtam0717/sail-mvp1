@@ -115,22 +115,31 @@ const PlayScreen: React.FC<{
                 </div>
               </div>
               <div className="flex justify-start">
-                <div className="bg-stone-900/50 border border-stone-700 text-stone-300 px-4 py-3 rounded-r-xl rounded-tl-xl text-sm leading-relaxed shadow-sm w-full">
-                  <p>{log.description}</p>
-                  {(log.hpChange !== 0 || log.sanChange !== 0) && (
-                    <div className="mt-2 flex gap-3 text-xs font-mono opacity-80 border-t border-stone-700/50 pt-2">
-                      {log.hpChange !== 0 && (
-                        <span className={log.hpChange > 0 ? 'text-green-400' : 'text-red-400'}>
-                          HP {log.hpChange > 0 ? '+' : ''}{log.hpChange}
-                        </span>
-                      )}
-                      {log.sanChange !== 0 && (
-                        <span className={log.sanChange > 0 ? 'text-blue-400' : 'text-purple-400'}>
-                          SAN {log.sanChange > 0 ? '+' : ''}{log.sanChange}
-                        </span>
-                      )}
-                    </div>
+                <div className="bg-stone-900/50 border border-stone-700 text-stone-300 rounded-r-xl rounded-tl-xl text-sm leading-relaxed shadow-sm w-full overflow-hidden">
+                  {log.imageUrl && (
+                    <img 
+                      src={log.imageUrl} 
+                      alt="Scene" 
+                      className="w-full h-48 sm:h-64 object-cover object-center border-b border-stone-700/50 opacity-90" 
+                    />
                   )}
+                  <div className="px-4 py-3">
+                    <p>{log.description}</p>
+                    {(log.hpChange !== 0 || log.sanChange !== 0) && (
+                      <div className="mt-2 flex gap-3 text-xs font-mono opacity-80 border-t border-stone-700/50 pt-2">
+                        {log.hpChange !== 0 && (
+                          <span className={log.hpChange > 0 ? 'text-green-400' : 'text-red-400'}>
+                            HP {log.hpChange > 0 ? '+' : ''}{log.hpChange}
+                          </span>
+                        )}
+                        {log.sanChange !== 0 && (
+                          <span className={log.sanChange > 0 ? 'text-blue-400' : 'text-purple-400'}>
+                            SAN {log.sanChange > 0 ? '+' : ''}{log.sanChange}
+                          </span>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

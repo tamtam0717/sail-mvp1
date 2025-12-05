@@ -25,6 +25,7 @@ export interface TurnLog {
   timePassed: string;
   interruptEvent: boolean;
   death: boolean;
+  imageUrl?: string;
 }
 
 export type FinalScore =
